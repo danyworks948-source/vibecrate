@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-cream: var(--cream);
+  --color-muted: var(--muted);
+  --color-amber: var(--amber);
+  --color-amber-deep: var(--amber-deep);
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-plex);
+  --font-mono: var(--font-plex-mono);
+}
+
+:root {
+  /* Light: warm paper, like a record sleeve. */
+  --ink: #faf7f0;
+  --surface: #ffffff;
+  --raised: #f3efe6;
+  --line: #e4ded1;
+  --cream: #1b1721;
+  --muted: #6f677d;
+  --amber: #e89400;
+  --amber-deep: #b87400;
+}
+
+.dark {
+  /* Dark: warm near-black, amber record-label accent. */
+  --ink: #131118;
+  --surface: #1c1922;
+  --raised: #241f2d;
+  --line: #2b2733;
+  --cream: #f1ede4;
+  --muted: #948ca3;
+  --amber: #ffb021;
+  --amber-deep: #d18a00;
+}
+
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-plex), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--amber); color: #131118; }
+
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.disc-spin { animation: spin-slow 8s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .disc-spin { animation: none; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

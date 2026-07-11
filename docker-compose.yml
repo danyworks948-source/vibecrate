@@ -1,0 +1,12 @@
+services:
+  vibecrate:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      AUTH_SECRET: ${AUTH_SECRET}
+      AUTH_SPOTIFY_ID: ${AUTH_SPOTIFY_ID}
+      AUTH_SPOTIFY_SECRET: ${AUTH_SPOTIFY_SECRET}
+      AUTH_URL: ${AUTH_URL:-http://127.0.0.1:3000}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    restart: unless-stopped
